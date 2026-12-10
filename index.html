@@ -1,44 +1,42 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Weather Station Comparison: Business Centre vs Building A</title>
 <style>
-:root{--bg:#f6f7f9;--sf:#fff;--tx:#1b1f24;--mu:#5d6672;--bd:#e1e5ea;--ok:#1a8f4c;--okb:#e3f5ea;--mid:#b27300;--midb:#fdf1d8;--bad:#c93a3a;--badb:#fbe5e5;--s1:#3b6fd4;--ts:#e08a1e}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12151a;--sf:#1b2027;--tx:#e8ebef;--mu:#9aa4b1;--bd:#2c333d;--ok:#4cc582;--okb:#143325;--mid:#e6b24a;--midb:#3a2d12;--bad:#ef7b7b;--badb:#3d1b1b;--s1:#7ba3f0;--ts:#f0aa55}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}h1{margin:0 0 4px;font-size:1.65rem}header p{margin:0;color:var(--mu)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:var(--sf);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--mu)}.chip b{color:var(--tx)}
-.warn{display:none;margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--midb);color:var(--mid);font-size:.9rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
-.card,section{background:var(--sf);border:1px solid var(--bd);border-radius:12px}.card{padding:14px 16px}
-.card .k{font-size:.78rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}.card .v{font-size:1.9rem;font-weight:700;line-height:1.2}.card .s{font-size:.82rem;color:var(--mu)}
-section{padding:18px;margin-bottom:18px}h2{margin:0 0 4px;font-size:1.15rem}.sub{margin:0 0 14px;color:var(--mu);font-size:.88rem}
-.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}
-th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
-th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}td small{color:var(--mu)}td b{display:block}
-.pair{display:flex;flex-direction:column;gap:3px;min-width:130px}.bar{height:7px;border-radius:4px;min-width:2px}.s1{background:var(--s1)}.ts{background:var(--ts)}
-.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600}
-.ok{background:var(--okb);color:var(--ok)}.mid{background:var(--midb);color:var(--mid)}.bad{background:var(--badb);color:var(--bad)}
-.legend{display:flex;gap:16px;font-size:.82rem;color:var(--mu);margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-.dev{display:grid;grid-template-columns:130px 1fr 64px;align-items:center;gap:10px;margin:7px 0;font-size:.88rem}.track{background:var(--bg);border-radius:5px;height:14px;overflow:hidden}.fill{height:100%}.pc{text-align:right}
-select{font:inherit;padding:5px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin-bottom:10px}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.note{border:1px solid var(--bd);border-left:4px solid var(--mu);border-radius:8px;padding:12px 14px;background:var(--bg)}
-.note.bad{border-left-color:var(--bad)}.note.mid{border-left-color:var(--mid)}.note.ok{border-left-color:var(--ok)}.note h3{margin:0 0 4px;font-size:.95rem}.note p{margin:0;font-size:.86rem;color:var(--mu)}
-svg{width:100%;height:auto}
+:root{color-scheme:light;--bg:#f3f4f2;--sf:#fcfcfb;--tx:#0b0b0b;--mu:#5c5b57;--bd:#e4e3de;--tr:#e9e8e3;--s1:#2a78d6;--ts:#eb6834;--ok:#0ca30c;--mid:#fab219;--bad:#d03b3b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0d;--sf:#1a1a19;--tx:#fff;--mu:#b4b2a8;--bd:#30302d;--tr:#2a2a28;--s1:#3987e5;--ts:#d95926}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px calc(32px + env(safe-area-inset-bottom))}
+h1{margin:0;font-size:1.35rem}h2{margin:22px 2px 8px;font-size:1.05rem}
+.when{color:var(--mu);font-size:.82rem;margin-top:2px}.when b{color:var(--tx);font-variant-numeric:tabular-nums}
+header{margin-bottom:12px}.warn{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;border:2px solid var(--mid);font-size:.88rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;flex:none}.d1{background:var(--s1)}.d2{background:var(--ts)}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.hero{font-size:1.05rem}.hero b{font-size:1.6rem}.bar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;margin-top:8px}
+.ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:.8rem;font-weight:800;color:#fff;flex:none}
+.ic.ok{background:var(--ok)}.ic.mid{background:var(--mid);color:#201600}.ic.bad{background:var(--bad)}
+.list{display:grid;gap:8px;margin-top:12px}
+.card{display:block;width:100%;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:11px 12px;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ct{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:6px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:10px;align-items:center;margin-top:4px;font-variant-numeric:tabular-nums}.ln b{text-align:right}
+.ln span{height:10px;border-radius:5px;background:var(--tr);overflow:hidden}.ln i{display:block;height:100%;border-radius:5px}
+.legend{display:flex;gap:18px;justify-content:center;margin-top:14px;font-size:.85rem;font-weight:600}
+.gap{font-size:.75rem;color:var(--mu)}
+.read{min-height:2.8em;font-size:.82rem;color:var(--mu);margin-top:8px;text-align:center}.read b{color:var(--tx)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips button{flex:none;font:inherit;font-size:.85rem;padding:8px 13px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.chips button[aria-pressed=true]{background:var(--tx);color:var(--sf);border-color:var(--tx);font-weight:600}
+#tr svg{display:block;width:100%;touch-action:pan-y}
 </style></head><body><div class="wrap">
-<header><h1>Weather Station Comparison</h1><p>Business Centre weather page vs Building A channels (updates every 10 minutes)</p>
-<div class="meta"><span class="chip">Updated: <b id="up">...</b></span><span class="chip">Next update in: <b id="cd">...</b></span>
-<span class="chip">Building A latest upload: <b id="tsl">...</b></span><span class="chip">History: <b id="hn">...</b></span></div>
+<header><h1>Weather Check</h1>
+<div class="when">Updated <b id="up">...</b> · next in <b id="cd">...</b><br>Building A last upload: <b id="tsl">...</b></div>
 <div class="warn" id="warn"></div></header>
-<div class="cards" id="cards"></div>
-<section><h2>Variable-by-variable comparison</h2>
-<p class="sub">Difference = Site 1 (Business Centre) minus Building A. Within tolerance is a match, up to twice the tolerance is moderate, beyond that is large.</p>
-<div class="scroll"><table><thead><tr><th>Variable</th><th>Site 1</th><th>Building A</th><th>Difference</th><th>% diff</th><th>Side by side</th><th>Status (tolerance)</th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="legend"><span><i class="s1"></i>Site 1 (Business Centre)</span><span><i class="ts"></i>Building A</span><span>Bars are scaled within each row only.</span></div></section>
-<section><h2>Size of the deviation</h2><p class="sub">Absolute percentage difference relative to Building A, largest first.</p><div id="dev"></div></section>
-<section><h2>Trend (last 48 hours)</h2><p class="sub">One point every 10 minutes. A difference that persists is more likely a sensor offset than a timing gap.</p>
-<select id="sel" aria-label="Variable"></select><div id="tr"></div></section>
-<section><h2>What stands out</h2><div class="notes" id="notes"></div></section>
+<div class="box hero" id="hero">Loading...</div>
+<div class="legend"><span><i class="dot d1"></i>Business Centre</span><span><i class="dot d2"></i>Building A</span></div>
+<div class="list" id="cards"></div>
+<h2 id="trendh">Trend</h2><div class="box"><div class="chips" id="chips"></div><div id="tr"></div><div class="read" id="tread"></div></div>
+<p class="when">History: <b id="hn">...</b></p>
 </div>
 <script>
 // ---- settings -------------------------------------------------------------
@@ -50,7 +48,7 @@ var CFG=[["temp","Temperature","\u00b0C",1,1],["humidity","Humidity","%",5,1],["
  ["wind_chill","Wind chill","\u00b0C",1,1],["heat_index","Heat index","\u00b0C",1.5,1],["solar","Solar radiation","W/m\u00b2",50,1],
  ["uv","UV index","",1,1],["wind_speed","Wind speed","km/h",2,2],["rain","Rain (today)","mm",0.2,1],["rain_rate","Rain rate","mm/h",0.2,1]];
 // ---------------------------------------------------------------------------
-var LB={ok:"Match",mid:"Moderate",bad:"Large"},CL={ok:"var(--ok)",mid:"var(--mid)",bad:"var(--bad)"};
+var LB={ok:"Match",mid:"Moderate",bad:"Large"},CL={ok:"var(--ok)",mid:"var(--mid)",bad:"var(--bad)"},IC={ok:"\u2713",mid:"~",bad:"!"};
 function $(i){return document.getElementById(i)}
 function fx(x,d){return x.toFixed(d)}function sg(x,d){return (x>0?"+":"")+x.toFixed(d)}
 function tm(iso){return new Date(iso).toLocaleString("en-GB",{timeZone:"Asia/Kolkata",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:false})+" IST"}
@@ -87,48 +85,58 @@ function build(text){
  return {updated:last.t,tsTime:tsTime,rows:rows,hist:hist,n:order.length};
 }
 
-var P=null,next=0,sel=$("sel"),chosen=null;
-
+var P=null,next=0,chosen=null,lastW=0;
+var SHORT={temp:"Temp",humidity:"Humidity",dew_point:"Dew point",wind_chill:"Wind chill",heat_index:"Heat index",solar:"Sunlight",uv:"UV index",wind_speed:"Wind",rain:"Rain today",rain_rate:"Rain rate"};
+var C1="var(--s1)",C2="var(--ts)";
+function cl(v,a,b){return Math.max(a,Math.min(b,v))}
 function render(){
  var R=P.rows;
  $("up").textContent=tm(P.updated);$("tsl").textContent=P.tsTime?tm(P.tsTime):"n/a";$("hn").textContent=P.n+" readings";
  next=Date.parse(P.updated)+STEP_MS;
  var c={ok:0,mid:0,bad:0};R.forEach(function(r){c[r.st]++});
- $("cards").innerHTML='<div class="card"><div class="k">Variables compared</div><div class="v">'+R.length+'</div><div class="s">Business Centre vs Building A</div></div>'+
-  '<div class="card"><div class="k">Match</div><div class="v" style="color:var(--ok)">'+c.ok+'</div><div class="s">within tolerance</div></div>'+
-  '<div class="card"><div class="k">Moderate</div><div class="v" style="color:var(--mid)">'+c.mid+'</div><div class="s">up to 2\u00d7 tolerance</div></div>'+
-  '<div class="card"><div class="k">Large difference</div><div class="v" style="color:var(--bad)">'+c.bad+'</div><div class="s">beyond 2\u00d7 tolerance</div></div>';
- var h="";R.forEach(function(r){var m=Math.max(r.s,r.b)||1;
-  h+='<tr><td><b>'+r.n+'</b><small>'+(r.u||"index")+'</small></td><td>'+fx(r.s,r.dec)+'</td><td>'+fx(r.b,r.dec)+'</td><td>'+sg(r.d,r.dec)+'</td><td>'+(r.pc===null?"n/a":sg(r.pc,1)+"%")+'</td>'+
-  '<td><div class="pair"><div class="bar s1" style="width:'+Math.max(0,r.s/m*100)+'%"></div><div class="bar ts" style="width:'+Math.max(0,r.b/m*100)+'%"></div></div></td>'+
-  '<td><span class="badge '+r.st+'">'+LB[r.st]+'</span> <small>\u00b1'+r.tol+' '+r.u+'</small></td></tr>'});
- $("rows").innerHTML=h;
- var dv="";R.filter(function(r){return r.pc!==null}).sort(function(a,b){return Math.abs(b.pc)-Math.abs(a.pc)}).forEach(function(r){
-  dv+='<div class="dev"><span>'+r.n+'</span><div class="track"><div class="fill" style="width:'+Math.min(Math.abs(r.pc),100)+'%;background:'+CL[r.st]+'"></div></div><span class="pc">'+Math.abs(r.pc).toFixed(1)+'%</span></div>'});
- $("dev").innerHTML=dv||'<p class="sub">No percentage comparison available.</p>';
- sel.innerHTML="";R.forEach(function(r){var o=document.createElement("option");o.value=r.k;o.textContent=r.n+(r.u?" ("+r.u+")":"");sel.appendChild(o)});
- if(chosen&&R.some(function(r){return r.k===chosen}))sel.value=chosen;
- if(R.length)trend(sel.value);
- var nt="";R.filter(function(r){return r.st!=="ok"}).sort(function(a,b){return (b.st==="bad")-(a.st==="bad")}).forEach(function(r){
-  var dir=r.d>0?"higher":"lower";
-  nt+='<div class="note '+r.st+'"><h3>'+r.n+': Site 1 is '+(r.pc===null?fx(Math.abs(r.d),r.dec)+(r.u?" "+r.u:""):Math.abs(r.pc).toFixed(0)+"%")+' '+dir+'</h3><p>'+fx(r.s,r.dec)+' vs '+fx(r.b,r.dec)+' '+r.u+' (tolerance \u00b1'+r.tol+'). Check the trend chart to see whether this persists.</p></div>'});
- var okn=R.filter(function(r){return r.st==="ok"}).map(function(r){return r.n});
- if(okn.length)nt+='<div class="note ok"><h3>In agreement</h3><p>'+okn.join(", ")+'.</p></div>';
- $("notes").innerHTML=nt;
+ $("hero").innerHTML=R.length?'<b>'+c.ok+' of '+R.length+'</b> readings match<div class="bar">'+["ok","mid","bad"].map(function(k){return '<i style="flex:'+c[k]+';background:var(--'+k+')'+(c[k]?'':';display:none')+'"></i>'}).join("")+'</div>':"No comparable readings yet.";
+
+ // matches first, large differences last; both bars in a card share one scale starting at zero
+ $("cards").innerHTML=R.slice().sort(function(a,b){return Math.abs(a.d/a.tol)-Math.abs(b.d/b.tol)}).map(function(r){
+  var m=Math.max(r.s,r.b,0)||1;
+  function line(v,c){return '<div class="ln"><span><i style="width:'+cl(v/m*100,0,100)+'%;background:'+c+'"></i></span><b>'+fx(v,r.dec)+'</b></div>'}
+  return '<button type="button" class="card" data-k="'+r.k+'" aria-label="'+r.n+': Business Centre '+fx(r.s,r.dec)+', Building A '+fx(r.b,r.dec)+' '+r.u+', '+LB[r.st]+'. Show trend"><div class="ct"><div>'+SHORT[r.k]+' <small class="gap">'+r.u+'</small></div><span class="ic '+r.st+'">'+IC[r.st]+'</span></div>'+line(r.s,C1)+line(r.b,C2)+'</button>'}).join("");
+
+ if(!R.some(function(r){return r.k===chosen})&&R.length){var worst=R.slice().sort(function(a,b){return Math.abs(b.d/b.tol)-Math.abs(a.d/a.tol)})[0];chosen=worst.k}
+ var sc=$("chips").scrollLeft;
+ $("chips").innerHTML=R.map(function(r){return '<button type="button" data-k="'+r.k+'" aria-pressed="'+(r.k===chosen)+'">'+SHORT[r.k]+'</button>'}).join("");
+ $("chips").scrollLeft=sc;
+ var on=$("chips").querySelector("[aria-pressed=true]");if(on&&!sc)$("chips").scrollLeft=on.offsetLeft-$("chips").offsetLeft;
+ if(R.length)trend(chosen);
+
 }
 
-function trend(k){var H=P.hist,t=H.t,e=H[k];
- if(!e||t.length<2){$("tr").innerHTML='<p class="sub">The trend appears after at least two updates (one every 10 minutes).</p>';return}
- var all=e.s.concat(e.b).filter(function(v){return v!==null});if(!all.length){$("tr").innerHTML="";return}
- var W=900,Ht=260,L=48,B=26,mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(mn===mx){mn-=1;mx+=1}
- function X(i){return L+i*(W-L-12)/(t.length-1)}function Y(v){return 12+(Ht-12-B)*(1-(v-mn)/(mx-mn))}
- function ln(a,col){var d="",pen=false;a.forEach(function(v,i){if(v===null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true});return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2"/>'}
- function tx(x,y,s,a){return '<text x="'+x+'" y="'+y+'" font-size="12" fill="var(--mu)" text-anchor="'+a+'">'+s+'</text>'}
- $("tr").innerHTML='<svg viewBox="0 0 '+W+' '+Ht+'"><line x1="'+L+'" y1="'+Y(mn)+'" x2="'+(W-12)+'" y2="'+Y(mn)+'" stroke="var(--bd)"/><line x1="'+L+'" y1="'+Y(mx)+'" x2="'+(W-12)+'" y2="'+Y(mx)+'" stroke="var(--bd)"/>'+
-  ln(e.b,"var(--ts)")+ln(e.s,"var(--s1)")+tx(L-6,Y(mx)+4,mx.toFixed(1),"end")+tx(L-6,Y(mn)+4,mn.toFixed(1),"end")+
-  tx(L,Ht-6,tm(t[0]),"start")+tx(W-12,Ht-6,tm(t[t.length-1]),"end")+'</svg>'}
-sel.addEventListener("change",function(){chosen=sel.value;trend(sel.value)});
+// drawn at the real screen width, so labels stay readable on a phone
+function trend(k){var H=P.hist,t=H.t,e=H[k],box=$("tr"),row=P.rows.filter(function(r){return r.k===k})[0];
+ $("tread").textContent="";
+ if(!e||!row||t.length<2){box.innerHTML='<p class="gap">The trend appears after at least two updates.</p>';return}
+ var all=e.s.concat(e.b).filter(function(v){return v!==null});if(!all.length){box.innerHTML="";return}
+ var W=box.clientWidth||320,Ht=220,L=40,B=24,T=10,mn=Math.min.apply(null,all),mx=Math.max.apply(null,all);if(mn===mx){mn-=1;mx+=1}
+ var t0=Date.parse(t[0]),span=Date.parse(t[t.length-1])-t0||1;
+ function X(i){return L+(Date.parse(t[i])-t0)/span*(W-L-8)}function Y(v){return T+(Ht-T-B)*(1-(v-mn)/(mx-mn))}
+ function ln(a,col){var d="",pen=false;a.forEach(function(v,i){if(v===null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1);pen=true});return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'}
+ function tx(x,y,s,a){return '<text x="'+x+'" y="'+y+'" font-size="11" fill="var(--mu)" text-anchor="'+a+'">'+s+'</text>'}
+ var grid="";[mn,(mn+mx)/2,mx].forEach(function(v){grid+='<line x1="'+L+'" x2="'+(W-8)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--bd)"/>'+tx(L-5,Y(v)+4,v.toFixed(mx-mn<10?1:0),"end")});
+ box.innerHTML='<svg width="'+W+'" height="'+Ht+'" viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+row.n+' trend for both stations">'+grid+ln(e.b,C2)+ln(e.s,C1)+'<g id="cur"></g>'+tx(L,Ht-6,tm(t[0]).replace(" IST",""),"start")+tx(W-8,Ht-6,tm(t[t.length-1]).replace(" IST",""),"end")+'</svg>';
+ var el=box.firstChild;
+ function show(i){var g="<line x1='"+X(i)+"' x2='"+X(i)+"' y1='"+T+"' y2='"+(Ht-B)+"' stroke='var(--mu)'/>";
+  [[e.b[i],C2],[e.s[i],C1]].forEach(function(p){if(p[0]!==null)g+="<circle cx='"+X(i)+"' cy='"+Y(p[0])+"' r='5' fill='"+p[1]+"' stroke='var(--sf)' stroke-width='2'/>"});
+  el.querySelector("#cur").innerHTML=g;
+  function v(a){return a===null?"n/a":fx(a,row.dec)}
+  $("tread").innerHTML=tm(t[i])+'<br><i class="dot d1"></i><b>'+v(e.s[i])+'</b> &nbsp; <i class="dot d2"></i><b>'+v(e.b[i])+'</b> '+row.u}
+ function move(ev){var x=ev.clientX-el.getBoundingClientRect().left,best=0;for(var i=1;i<t.length;i++)if(Math.abs(X(i)-x)<Math.abs(X(best)-x))best=i;show(best)}
+ el.addEventListener("pointermove",move);el.addEventListener("pointerdown",move);
+ show(t.length-1)}
 
+function pick(k){chosen=k;Array.prototype.forEach.call($("chips").children,function(b){b.setAttribute("aria-pressed",b.dataset.k===k);if(b.dataset.k===k)$("chips").scrollLeft=b.offsetLeft-$("chips").offsetLeft});trend(k)}
+$("chips").addEventListener("click",function(ev){var b=ev.target.closest("button");if(b)pick(b.dataset.k)});
+$("cards").addEventListener("click",function(ev){var b=ev.target.closest("button");if(b){pick(b.dataset.k);$("trendh").scrollIntoView()}});
+window.addEventListener("resize",function(){if(P&&chosen&&$("tr").clientWidth!==lastW){lastW=$("tr").clientWidth;trend(chosen)}});
 function tick(){if(!next){$("cd").textContent="...";return}
  var s=Math.round((next-Date.now())/1000);
  if(s<-600){$("cd").textContent="overdue";$("warn").style.display="block";
@@ -136,12 +144,13 @@ function tick(){if(!next){$("cd").textContent="...";return}
  else{$("warn").style.display=P&&P.err?"block":"none";$("cd").textContent=s>0?Math.floor(s/60)+":"+("0"+s%60).slice(-2):"due now"}}
 setInterval(tick,1000);
 
+var seen="";
 function load(){
  var bust="?t="+Date.now(),urls=[RAW+bust,LOCAL+bust];
  (function tryNext(i){
   if(i>=urls.length){$("warn").style.display="block";$("warn").textContent="Could not load data/history_snapshots.csv.";return}
   fetch(urls[i],{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(txt){
-   var p=build(txt);if(!p)throw 0;P=p;render();tick()}).catch(function(){tryNext(i+1)})
+   var p=build(txt);if(!p)throw 0;if(txt!==seen){seen=txt;P=p;render()}$("warn").style.display="none";tick()}).catch(function(){tryNext(i+1)})
  })(0)}
 load();setInterval(load,RELOAD_MS);
 </script></body></html>
